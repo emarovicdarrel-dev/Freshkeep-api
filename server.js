@@ -3,6 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
 const itemRoutes = require('./routes/items');
+const authRoutes = require('./routes/auth');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -10,11 +11,11 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-// Simple health check so you can confirm the server is alive
 app.get('/', (req, res) => {
   res.json({ message: 'FreshKeep API is running' });
 });
 
+app.use('/auth', authRoutes);
 app.use('/items', itemRoutes);
 
 mongoose
