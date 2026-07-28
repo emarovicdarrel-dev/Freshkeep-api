@@ -4,6 +4,7 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 const itemRoutes = require('./routes/items');
 const authRoutes = require('./routes/auth');
+const predictRoutes = require('./routes/predict');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -17,6 +18,7 @@ app.get('/', (req, res) => {
 
 app.use('/auth', authRoutes);
 app.use('/items', itemRoutes);
+app.use('/predict', predictRoutes);
 
 mongoose
   .connect(process.env.MONGODB_URI)
